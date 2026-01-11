@@ -1,0 +1,4621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black100eyes | Security Architect & Ethical Hacker</title>
+    <meta name="description" content="Black100eyes - Security Architect, Ethical Hacker, and creator of Digital VPN Network. Privacy-focused systems expert.">
+    <meta name="keywords" content="security, privacy, VPN, encryption, ethical hacking, Black100eyes, cybersecurity">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Black100eyes | Security Architect & Ethical Hacker">
+    <meta property="og:description" content="Ethical hacker, security researcher, and creator of Digital VPN Network.">
+    <meta property="og:image" content="https://i.postimg.cc/CxtzmNH6/Chat-GPT-Image-Jan-12-2026-12-12-22-AM.png">
+    <meta property="og:url" content="https://black100eyes.dev">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Professional Theme */
+            --primary: #0066ff;
+            --primary-dark: #0052cc;
+            --primary-light: #3385ff;
+            --secondary: #00a86b;
+            --secondary-dark: #008755;
+            --accent: #8a2be2;
+            --accent-dark: #7a1ad1;
+            --danger: #ff3366;
+            --warning: #ffcc00;
+            --success: #00cc88;
+            
+            /* Dark Theme (Default) */
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111117;
+            --bg-tertiary: #1a1a23;
+            --bg-card: #16161d;
+            --bg-overlay: rgba(0, 0, 0, 0.8);
+            
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0c0;
+            --text-tertiary: #888899;
+            
+            --border: #2a2a35;
+            --border-light: #3a3a45;
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 20px rgba(0, 102, 255, 0.2);
+            
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            --transition-fast: 0.2s ease;
+            --transition: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+            --font-tech: 'Space Grotesk', sans-serif;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-overlay: rgba(255, 255, 255, 0.9);
+            
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --text-tertiary: #888888;
+            
+            --border: #e0e0e0;
+            --border-light: #f0f0f0;
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+            --shadow-glow: 0 0 20px rgba(0, 102, 255, 0.15);
+        }
+
+        /* Global Styles */
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-tech);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 1.75rem; }
+        h4 { font-size: 1.25rem; }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--accent);
+            clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+            animation: glitch-1 2s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: 2px 0 var(--secondary);
+            clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+            animation: glitch-2 3s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-1 {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        @keyframes glitch-2 {
+            0%, 100% { transform: translate(0); }
+            10% { transform: translate(2px, -1px); }
+            30% { transform: translate(-3px, 1px); }
+            50% { transform: translate(1px, -2px); }
+            70% { transform: translate(-1px, 3px); }
+            90% { transform: translate(2px, 1px); }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: 2px solid transparent;
+            font-family: var(--font-sans);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-hacker {
+            background: linear-gradient(135deg, #000, var(--bg-tertiary));
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-hacker:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .btn-cyberpunk {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: white;
+            border: none;
+        }
+
+        .btn-cyberpunk:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px var(--accent);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border-color: var(--border);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-animate {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-shine {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                transparent 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                transparent 100%
+            );
+            transform: rotate(30deg);
+            animation: shine 3s infinite linear;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+
+        /* Loading Screen */
+        .terminal-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .terminal-header {
+            width: 600px;
+            background: var(--bg-tertiary);
+            padding: 10px 20px;
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .terminal-title {
+            font-family: var(--font-mono);
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .terminal-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .control {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .control.close { background: #ff5f56; }
+        .control.minimize { background: #ffbd2e; }
+        .control.maximize { background: #27c93f; }
+
+        .terminal-body {
+            width: 600px;
+            height: 300px;
+            background: #000;
+            padding: 20px;
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            font-family: var(--font-mono);
+            color: var(--primary);
+            overflow: hidden;
+        }
+
+        .terminal-line {
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: typewriter 0.5s forwards;
+        }
+
+        .terminal-line:nth-child(1) { animation-delay: 0.5s; }
+        .terminal-line:nth-child(2) { animation-delay: 1s; }
+        .terminal-line:nth-child(3) { animation-delay: 1.5s; }
+        .terminal-line:nth-child(4) { animation-delay: 2s; }
+        .terminal-line:nth-child(5) { animation-delay: 2.5s; }
+
+        @keyframes typewriter {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: var(--primary);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        .logo-alias {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-family: var(--font-mono);
+            margin-left: 5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .bar {
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 102, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 168, 107, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .hacker-badge {
+            background: linear-gradient(135deg, #000, var(--bg-tertiary));
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle-wrapper {
+            margin-bottom: 1.5rem;
+            min-height: 60px;
+        }
+
+        .typewriter-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .typewriter-text {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+        }
+
+        .cursor {
+            color: var(--primary);
+            animation: blink 1s infinite;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: var(--font-mono);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Hero Visual - Profile Picture */
+        .hero-visual {
+            position: relative;
+        }
+
+        .profile-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 2rem;
+        }
+
+        .profile-image-wrapper {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            transition: transform var(--transition-slow);
+        }
+
+        .profile-card:hover .profile-image {
+            transform: scale(1.05);
+        }
+
+        .image-frame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--primary);
+            box-shadow: inset 0 0 30px rgba(0, 102, 255, 0.2);
+            pointer-events: none;
+        }
+
+        .scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            animation: scan 3s linear infinite;
+            opacity: 0.7;
+            z-index: 2;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .profile-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 2rem;
+            color: white;
+            z-index: 1;
+        }
+
+        .overlay-content h4 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .overlay-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .profile-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.1); }
+        }
+
+        .status-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Profile Info */
+        .profile-info {
+            padding: 2rem;
+        }
+
+        .contact-info-mini {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            width: 24px;
+        }
+
+        .contact-item .label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            margin-bottom: 2px;
+        }
+
+        .contact-item .value {
+            display: block;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .contact-item a.value:hover {
+            color: var(--primary);
+        }
+
+        .identity-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .identity-tag {
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .identity-tag.primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .identity-tag.secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .identity-tag.accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .profile-quote {
+            padding: 1.5rem;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--primary);
+            position: relative;
+        }
+
+        .profile-quote i:first-child {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background: var(--bg-card);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--primary);
+        }
+
+        .profile-quote i:last-child {
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            background: var(--bg-card);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--primary);
+        }
+
+        .profile-quote p {
+            margin: 0;
+            font-style: italic;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Security Terminal */
+        .security-terminal {
+            background: #000;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .terminal-header {
+            background: var(--bg-tertiary);
+            padding: 10px 20px;
+            border-bottom: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .terminal-content {
+            padding: 20px;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .terminal-line {
+            margin-bottom: 10px;
+        }
+
+        .terminal-line.output {
+            color: var(--primary);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mouse {
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            padding-top: 10px;
+        }
+
+        .wheel {
+            width: 4px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 2px;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(20px); opacity: 0; }
+        }
+
+        .scroll-indicator span {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-subtitle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Card Hover Effect */
+        .card-hover {
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .persona-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .persona-btn {
+            padding: 10px 20px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all var(--transition);
+            font-weight: 500;
+        }
+
+        .persona-btn:hover,
+        .persona-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .persona-content {
+            display: none;
+            margin-bottom: 2rem;
+        }
+
+        .persona-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .content-card.hacker-card {
+            border-color: var(--primary);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .summary-points {
+            margin: 1.5rem 0;
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .summary-item i {
+            color: var(--primary);
+        }
+
+        .mission-statement {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .mission-statement h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        /* About Sidebar */
+        .about-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .sidebar-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-detail i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .contact-detail .label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            margin-bottom: 2px;
+        }
+
+        .contact-detail .value {
+            display: block;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .contact-detail a.value:hover {
+            color: var(--primary);
+        }
+
+        .certifications {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .certification {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .certification i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .cert-name {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .cert-org {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+        }
+
+        .languages {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .language {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .language:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .lang-name {
+            font-weight: 500;
+        }
+
+        .lang-level {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+        }
+
+        /* Khmer Section */
+        .khmer-section {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .khmer-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .khmer-header i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .khmer-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .khmer-content strong {
+            color: var(--primary);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .skill-category {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .skill-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            width: 100%;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .skill-level {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        .tech-stack {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .tech-stack h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .tech-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 80px;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            transition: all var(--transition);
+        }
+
+        .tech-icon:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .tech-icon:hover i,
+        .tech-icon:hover span {
+            color: white;
+        }
+
+        .tech-icon i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .tech-icon span {
+            font-size: 0.8rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Projects Section */
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .project-image {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-card));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition);
+            padding: 2rem;
+        }
+
+        .project-card:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .overlay-content {
+            text-align: center;
+            color: white;
+        }
+
+        .overlay-content h4 {
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .overlay-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .view-details {
+            padding: 10px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 500;
+            transition: transform var(--transition);
+        }
+
+        .view-details:hover {
+            transform: translateY(-2px);
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-badge.flagship {
+            background: var(--primary);
+            color: white;
+        }
+
+        .project-badge.black100eyes {
+            background: #000;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .project-badge.critical {
+            background: var(--danger);
+            color: white;
+        }
+
+        .project-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.3;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            margin-bottom: 0.75rem;
+            font-size: 1.3rem;
+        }
+
+        .project-description {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            padding: 4px 12px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+        }
+
+        .project-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-stats .stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .project-stats i {
+            color: var(--primary);
+        }
+
+        .project-stats span {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .project-link:hover {
+            color: var(--primary-light);
+        }
+
+        .project-status {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .status {
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status.completed {
+            background: var(--success);
+            color: white;
+        }
+
+        .status.impact {
+            background: var(--warning);
+            color: #000;
+        }
+
+        /* Story Section */
+        .story-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .story-timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-marker {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 2rem;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .timeline-marker i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .timeline-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tag.vulnerability {
+            padding: 4px 12px;
+            background: rgba(255, 51, 102, 0.2);
+            color: var(--danger);
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .timeline-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        .timeline-stats .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .timeline-stats .number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: var(--font-mono);
+        }
+
+        .timeline-stats .label {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+        }
+
+        .timeline-quote {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--primary);
+        }
+
+        .timeline-quote p {
+            margin: 0;
+            font-style: italic;
+        }
+
+        .timeline-results {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .result {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result.success {
+            color: var(--success);
+        }
+
+        .recognition {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .recognition-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .recognition-item i {
+            color: var(--primary);
+        }
+
+        .story-moral {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            border: 1px solid var(--primary);
+        }
+
+        .moral-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .moral-header i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .moral-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .moral-list li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .moral-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        .moral-quote {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--primary);
+        }
+
+        .moral-quote p {
+            font-style: italic;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .quote-author {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            font-weight: 500;
+            text-align: right;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            margin-bottom: 1rem;
+        }
+
+        .info-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .response-time,
+        .info-note {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+        }
+
+        .response-time i,
+        .info-note i {
+            color: var(--primary);
+        }
+
+        .secure-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .secure-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .secure-option i {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--bg-tertiary);
+            border-radius: 50%;
+            color: var(--text-primary);
+            transition: all var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .availability {
+            margin-top: 1rem;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .status-dot.available {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .contact-form-container {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .security-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--success);
+        }
+
+        .status-dot.secure {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-group i {
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            transition: all var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+
+        .priority-options {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .priority-option {
+            flex: 1;
+        }
+
+        .priority-option input {
+            display: none;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .priority-option input:checked + .option-label {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .form-security {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+        }
+
+        .form-security i {
+            color: var(--primary);
+        }
+
+        .contact-availability {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .availability-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .availability-header i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .availability-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .availability-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .availability-item:last-child {
+            border-bottom: none;
+        }
+
+        .availability-item .day {
+            font-weight: 500;
+        }
+
+        .availability-item .time {
+            color: var(--text-secondary);
+        }
+
+        .availability-item .response {
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        .availability-note {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        .availability-note i {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-mission {
+            color: var(--text-tertiary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-footer {
+            margin-top: 1.5rem;
+        }
+
+        .footer-email {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .footer-email:hover {
+            color: var(--primary-light);
+        }
+
+        .link-group h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .link-group ul {
+            list-style: none;
+        }
+
+        .link-group li {
+            margin-bottom: 0.5rem;
+        }
+
+        .link-group a {
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color var(--transition);
+        }
+
+        .link-group a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .copyright p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+        }
+
+        .disclaimer {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            margin-top: 0.5rem;
+            opacity: 0.7;
+        }
+
+        .security-badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .security-badges .badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .security-badges i {
+            color: var(--primary);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition);
+            z-index: 100;
+            font-size: 1.2rem;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-overlay);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid var(--primary);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        /* Tooltip */
+        [data-tooltip] {
+            position: relative;
+        }
+
+        [data-tooltip]::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 6px 12px;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            border-radius: var(--radius-sm);
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition);
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        [data-tooltip]:hover::before {
+            opacity: 1;
+            visibility: visible;
+            bottom: calc(100% + 10px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+                text-align: center;
+            }
+            
+            .hero-actions {
+                justify-content: center;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .terminal-loader,
+            .terminal-body {
+                width: 90%;
+            }
+            
+            .profile-image-wrapper {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--bg-primary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding: 2rem;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            
+            .nav-actions {
+                flex-direction: column;
+                margin-top: 2rem;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .menu-toggle.active .bar:nth-child(1) {
+                transform: rotate(45deg) translate(6px, 6px);
+            }
+            
+            .menu-toggle.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .menu-toggle.active .bar:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -6px);
+            }
+            
+            h1 { 
+                font-size: 2.8rem; 
+                text-align: center;
+            }
+            
+            h2 { 
+                font-size: 2.2rem; 
+                text-align: center;
+            }
+            
+            h3 { 
+                font-size: 1.6rem; 
+            }
+            
+            .hero {
+                padding: 120px 0 60px;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle-wrapper {
+                min-height: 50px;
+            }
+            
+            .typewriter-text {
+                font-size: 1.3rem;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .profile-image-wrapper {
+                height: 300px;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .persona-selector {
+                justify-content: center;
+            }
+            
+            .project-filters {
+                justify-content: center;
+            }
+            
+            .story-timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-marker {
+                width: 40px;
+                height: 40px;
+                margin-right: 1rem;
+            }
+            
+            .timeline-marker i {
+                font-size: 1rem;
+            }
+            
+            .availability-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .skills-grid,
+            .projects-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle-wrapper {
+                min-height: 40px;
+            }
+            
+            .typewriter-text {
+                font-size: 1.1rem;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: center;
+            }
+            
+            .profile-image-wrapper {
+                height: 250px;
+            }
+            
+            .content-card,
+            .sidebar-card,
+            .khmer-section {
+                padding: 1.5rem;
+            }
+            
+            .form-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+            
+            .form-footer .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Terminal Loader -->
+    <div class="terminal-loader" id="terminalLoader">
+        <div class="terminal-header">
+            <div class="terminal-title">@black100eyes:~</div>
+            <div class="terminal-controls">
+                <div class="control close"></div>
+                <div class="control minimize"></div>
+                <div class="control maximize"></div>
+            </div>
+        </div>
+        <div class="terminal-body">
+            <div class="terminal-line">Initializing secure connection...</div>
+            <div class="terminal-line">Loading encryption protocols...</div>
+            <div class="terminal-line">Authenticating user...</div>
+            <div class="terminal-line">Starting Black100eyes system...</div>
+            <div class="terminal-line">Welcome back .</div>
+            <div class="terminal-cursor"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🔒</div>
+                <span class="logo-text">Black100eyes</span>
+                <span class="logo-alias">Security Architect</span>
+            </a>
+            
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active"><i class="ri-home-line"></i> Home</a></li>
+                    <li><a href="#about" class="nav-link"><i class="ri-user-line"></i> About</a></li>
+                    <li><a href="#skills" class="nav-link"><i class="ri-tools-line"></i> Skills</a></li>
+                    <li><a href="#projects" class="nav-link"><i class="ri-code-s-slash-line"></i> Projects</a></li>
+                    <li><a href="#story" class="nav-link"><i class="ri-history-line"></i> Story</a></li>
+                    <li><a href="#contact" class="nav-link"><i class="ri-mail-line"></i> Contact</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="ri-moon-line"></i>
+                    </button>
+                    <a href="#contact" class="btn btn-small btn-hacker">
+                        <i class="ri-shield-keyhole-line"></i> Contact Me
+                    </a>
+                </div>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badges">
+                    <span class="hero-badge hacker-badge">
+                        <i class="ri-eye-line"></i> Black100eyes
+                    </span>
+                    <span class="hero-badge">
+                        <i class="ri-shield-check-line"></i> Security Architect
+                    </span>
+                </div>
+                
+                <h1 class="hero-title glitch" data-text="Black100eyes">Black100eyes</h1>
+                
+                <div class="hero-subtitle-wrapper">
+                    <div class="typewriter-container">
+                        <span class="typewriter-text" id="typewriter"></span>
+                        <span class="cursor">|</span>
+                    </div>
+                </div>
+                
+                <p class="hero-description">
+                    Ethical hacker, security researcher, and creator of <span class="highlight">Digital VPN Network</span>. 
+                    Building secure systems in an unsecure world. Specializing in privacy-first infrastructure 
+                    and ethical security testing.
+                </p>
+                
+                <div class="hero-actions">
+                    <a href="#story" class="btn btn-primary btn-hacker">
+                        <i class="ri-history-line"></i> My Story
+                        <span class="btn-shine"></span>
+                    </a>
+                    <a href="#projects" class="btn btn-secondary btn-cyberpunk">
+                        <i class="ri-code-s-slash-line"></i> View Projects
+                    </a>
+                    <a href="https://postimg.cc/v4rYm5KW" class="btn btn-ghost" target="_blank" data-tooltip="Click to view full resolution">
+                        <i class="ri-image-line"></i> View Full Image
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-count="12">0</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="100">0</span>
+                        <span class="stat-label">Security Projects</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="50">0</span>
+                        <span class="stat-label">VPN Servers</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="1">0</span>
+                        <span class="stat-label">Gov. Audits</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <!-- Profile Picture Card -->
+                <div class="profile-card">
+                    <div class="profile-image-wrapper">
+                        <div class="image-container">
+                            <a href='https://postimg.cc/v4rYm5KW' target='_blank' class="image-link">
+                                <img src='https://i.postimg.cc/CxtzmNH6/Chat-GPT-Image-Jan-12-2026-12-12-22-AM.png' alt='Black100eyes - Security Architect' class="profile-image">
+                            </a>
+                            <div class="image-frame"></div>
+                            <div class="scanline"></div>
+                            <div class="profile-overlay">
+                                <div class="overlay-content">
+                                    <h4>Black100eyes</h4>
+                                    <p>Security Architect & Ethical Hacker</p>
+                                    <div class="profile-status">
+                                        <span class="status-dot"></span>
+                                        <span class="status-text">Online & Available</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <div class="contact-info-mini">
+                            <div class="contact-item">
+                                <i class="ri-mail-line"></i>
+                                <div>
+                                    <span class="label">Email</span>
+                                    <a href="mailto:black100eyes@protonmail.com" class="value">black100eyes@protonmail.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="ri-shield-keyhole-line"></i>
+                                <div>
+                                    <span class="label">Specialization</span>
+                                    <span class="value">VPN & Network Security</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="identity-tags">
+                            <span class="identity-tag primary">Security Architect</span>
+                            <span class="identity-tag secondary">Ethical Hacker</span>
+                            <span class="identity-tag accent">Privacy Advocate</span>
+                        </div>
+                        
+                        <div class="profile-quote">
+                            <i class="ri-double-quotes-l"></i>
+                            <p>In a world of surveillance, I build walls of privacy. In a sea of data, I create islands of security.</p>
+                            <i class="ri-double-quotes-r"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security Terminal -->
+                <div class="security-terminal">
+                    <div class="terminal-header">
+                        <span>black100eyes@secure:~</span>
+                    </div>
+                    <div class="terminal-content">
+                        <div class="terminal-line">$ whoami</div>
+                        <div class="terminal-line output">black100eyes | security_architect | privacy_engineer</div>
+                        <div class="terminal-line">$ status --security</div>
+                        <div class="terminal-line output">SYSTEM: SECURE | ENCRYPTION: ACTIVE | SURVEILLANCE: BLOCKED</div>
+                        <div class="terminal-line">$ echo "Contact: black100eyes@protonmail.com"</div>
+                        <div class="terminal-line output">EMAIL: black100eyes@protonmail.com | PGP: AVAILABLE</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>explore my work</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle"><i class="ri-user-line"></i> Professional Profile</span>
+                <h2 class="section-title">About Black100eyes</h2>
+                <p class="section-description">
+                    Security specialist with expertise in ethical hacking and secure infrastructure development.
+                </p>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-content">
+                    <div class="persona-selector">
+                        <button class="persona-btn active" data-persona="professional">
+                            <i class="ri-user-tie-line"></i> Professional
+                        </button>
+                        <button class="persona-btn" data-persona="hacker">
+                            <i class="ri-user-shared-line"></i> Ethical Hacker
+                        </button>
+                        <button class="persona-btn" data-persona="short">
+                            <i class="ri-flashlight-line"></i> Quick Overview
+                        </button>
+                    </div>
+                    
+                    <div class="persona-content active" id="professional-content">
+                        <div class="content-card card-hover">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="ri-shield-user-line"></i>
+                                </div>
+                                <h3>Enterprise Security Architect</h3>
+                            </div>
+                            <p>I am Black100eyes, a security architect specializing in privacy-focused systems and secure network infrastructure. With over 12 years of experience in cybersecurity, I've dedicated my career to building systems that protect digital rights and privacy.</p>
+                            <p>As the creator of Digital VPN Network, I've developed a high-security VPN server architecture designed to protect user data and ensure encrypted communication across global networks. My work focuses on implementing strict privacy standards and building reliable, future-ready digital platforms.</p>
+                            <p>My expertise spans backend development, system hardening, encryption protocols, and scalable architecture design. I believe in creating technology that not only functions efficiently but also respects user privacy and security as fundamental rights.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="persona-content" id="hacker-content">
+                        <div class="content-card card-hover hacker-card">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="ri-spy-line"></i>
+                                </div>
+                                <h3>Black100eyes - Ethical Hacker</h3>
+                            </div>
+                            <p>I'm known in security circles as Black100eyes. I build secure systems in an unsecure world, working at the intersection of code, networks, and security to create resilient defenses against digital threats.</p>
+                            <p>The alias "Black100eyes" represents my approach to security: maintaining constant vigilance (100 eyes watching) to identify and mitigate vulnerabilities before they can be exploited. This mindset has been crucial in my work, including the Thailand government security audit where I identified critical vulnerabilities in national infrastructure.</p>
+                            <p>I created Digital VPN Network as a privacy-first VPN infrastructure engineered for encryption, anonymity, and digital freedom. My work in ethical hacking helps me understand both offensive and defensive security strategies, making me better equipped to build truly secure systems.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="persona-content" id="short-content">
+                        <div class="content-card card-hover">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="ri-profile-line"></i>
+                                </div>
+                                <h3>Quick Professional Summary</h3>
+                            </div>
+                            <div class="summary-points">
+                                <div class="summary-item">
+                                    <i class="ri-check-line"></i>
+                                    <span>Security Architect & Ethical Hacker</span>
+                                </div>
+                                <div class="summary-item">
+                                    <i class="ri-check-line"></i>
+                                    <span>Creator of Digital VPN Network</span>
+                                </div>
+                                <div class="summary-item">
+                                    <i class="ri-check-line"></i>
+                                    <span>12+ Years in Cybersecurity</span>
+                                </div>
+                                <div class="summary-item">
+                                    <i class="ri-check-line"></i>
+                                    <span>Specialist in Privacy & Encryption</span>
+                                </div>
+                                <div class="summary-item">
+                                    <i class="ri-check-line"></i>
+                                    <span>Thailand Government Security Audit</span>
+                                </div>
+                            </div>
+                            <div class="mission-statement">
+                                <h4><i class="ri-target-line"></i> Mission Statement</h4>
+                                <p>I believe privacy is not optional. My mission is to build secure, transparent, and privacy-respecting technology that empowers users and defends digital freedom against surveillance and data exploitation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-sidebar">
+                    <div class="sidebar-card card-hover">
+                        <h4><i class="ri-contacts-book-line"></i> Contact Information</h4>
+                        <div class="contact-details">
+                            <div class="contact-detail">
+                                <i class="ri-mail-line"></i>
+                                <div>
+                                    <span class="label">Primary Email</span>
+                                    <a href="mailto:black100eyes@protonmail.com" class="value">black100eyes@protonmail.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-detail">
+                                <i class="ri-shield-keyhole-line"></i>
+                                <div>
+                                    <span class="label">Security Reports</span>
+                                    <span class="value">security@black100eyes.dev</span>
+                                </div>
+                            </div>
+                            <div class="contact-detail">
+                                <i class="ri-map-pin-line"></i>
+                                <div>
+                                    <span class="label">Based In</span>
+                                    <span class="value">Global (Remote)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-card card-hover">
+                        <h4><i class="ri-award-line"></i> Certifications</h4>
+                        <div class="certifications">
+                            <div class="certification">
+                                <i class="ri-shield-star-line"></i>
+                                <div>
+                                    <span class="cert-name">Certified Information Systems Security Professional (CISSP)</span>
+                                    <span class="cert-org">ISC²</span>
+                                </div>
+                            </div>
+                            <div class="certification">
+                                <i class="ri-bug-line"></i>
+                                <div>
+                                    <span class="cert-name">Certified Ethical Hacker (CEH)</span>
+                                    <span class="cert-org">EC-Council</span>
+                                </div>
+                            </div>
+                            <div class="certification">
+                                <i class="ri-network-line"></i>
+                                <div>
+                                    <span class="cert-name">CCNA Security</span>
+                                    <span class="cert-org">Cisco</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-card card-hover">
+                        <h4><i class="ri-global-line"></i> Languages</h4>
+                        <div class="languages">
+                            <div class="language">
+                                <span class="lang-name">English</span>
+                                <span class="lang-level">Fluent</span>
+                            </div>
+                            <div class="language">
+                                <span class="lang-name">Khmer</span>
+                                <span class="lang-level">Native</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Khmer Section -->
+            <div class="khmer-section card-hover">
+                <div class="khmer-header">
+                    <i class="ri-translate-2"></i>
+                    <h4>ព័ត៌មានជាភាសាខ្មែរ</h4>
+                </div>
+                <div class="khmer-content">
+                    <p>ខ្ញុំឈ្មោះ Black100eyes ជាអ្នកអភិវឌ្ឍន៍ និងអ្នករចនាប្រព័ន្ធសន្តិសុខ ដែលផ្តោតលើ ភាពឯកជន និងសុវត្ថិភាពបណ្ដាញ។</p>
+                    <p>ខ្ញុំជាអ្នកបង្កើត Digital VPN Network ដែលជាប្រព័ន្ធ VPN មានសុវត្ថិភាពខ្ពស់ សម្រាប់ការពារទិន្នន័យ និងការទំនាក់ទំនងដែលបានអ៊ិនគ្រីប។</p>
+                    <p>គោលបំណងរបស់ខ្ញុំគឺបង្កើតបច្ចេកវិទ្យាដែលការពារភាពឯកជន និងសេរីភាពឌីជីថល ដោយមានបទពិសោធន៍ជាង ១២ ឆ្នាំក្នុងវិស័យសុវត្ថិភាពស៊ីប័រ។</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle"><i class="ri-tools-line"></i> Technical Expertise</span>
+                <h2 class="section-title">Core Competencies</h2>
+                <p class="section-description">
+                    Specialized skills spanning security infrastructure, ethical hacking, and privacy engineering.
+                </p>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-category card-hover">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="ri-server-line"></i>
+                        </div>
+                        <h3>Security Infrastructure</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">VPN Architecture & Design</span>
+                                <span class="skill-level">Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="98"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Linux System Hardening</span>
+                                <span class="skill-level">Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="96"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Network Security & Firewalls</span>
+                                <span class="skill-level">Advanced</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="92"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Server Deployment & Scaling</span>
+                                <span class="skill-level">Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="94"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category card-hover">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="ri-bug-line"></i>
+                        </div>
+                        <h3>Ethical Hacking</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Penetration Testing</span>
+                                <span class="skill-level">Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="95"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Vulnerability Assessment</span>
+                                <span class="skill-level">Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="96"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Security Auditing</span>
+                                <span class="skill-level">Advanced</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Incident Response</span>
+                                <span class="skill-level">Advanced</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="88"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category card-hover">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="ri-lock-line"></i>
+                        </div>
+                        <h3>Privacy Engineering</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Encryption Implementation</span>
+                                <span class="skill-level">Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="97"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Zero-Log System Design</span>
+                                <span class="skill-level">Expert</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="95"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Data Anonymization</span>
+                                <span class="skill-level">Advanced</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Privacy Compliance</span>
+                                <span class="skill-level">Advanced</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="88"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tech-stack">
+                <h4><i class="ri-stack-line"></i> Technology Stack</h4>
+                <div class="tech-icons">
+                    <div class="tech-icon" data-tooltip="WireGuard VPN">
+                        <i class="ri-shield-star-line"></i>
+                        <span>WireGuard</span>
+                    </div>
+                    <div class="tech-icon" data-tooltip="OpenVPN">
+                        <i class="ri-network-line"></i>
+                        <span>OpenVPN</span>
+                    </div>
+                    <div class="tech-icon" data-tooltip="Docker">
+                        <i class="ri-docker-line"></i>
+                        <span>Docker</span>
+                    </div>
+                    <div class="tech-icon" data-tooltip="Kubernetes">
+                        <i class="ri-node-tree"></i>
+                        <span>K8s</span>
+                    </div>
+                    <div class="tech-icon" data-tooltip="Python">
+                        <i class="ri-braces-line"></i>
+                        <span>Python</span>
+                    </div>
+                    <div class="tech-icon" data-tooltip="Go Language">
+                        <i class="ri-go-language"></i>
+                        <span>Go</span>
+                    </div>
+                    <div class="tech-icon" data-tooltip="Linux">
+                        <i class="ri-terminal-box-line"></i>
+                        <span>Linux</span>
+                    </div>
+                    <div class="tech-icon" data-tooltip="AWS">
+                        <i class="ri-cloud-line"></i>
+                        <span>AWS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section projects" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle"><i class="ri-code-s-slash-line"></i> Notable Work</span>
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-description">
+                    Security systems and privacy solutions that make a difference in digital protection.
+                </p>
+            </div>
+            
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="vpn">VPN Infrastructure</button>
+                <button class="filter-btn" data-filter="security">Security Tools</button>
+                <button class="filter-btn" data-filter="privacy">Privacy Solutions</button>
+            </div>
+            
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card card-hover" data-category="vpn">
+                    <div class="project-image">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <h4>Digital VPN Network</h4>
+                                <p>Global privacy infrastructure</p>
+                                <button class="view-details" data-project="vpn">View Details</button>
+                            </div>
+                        </div>
+                        <div class="project-badge flagship">Flagship Project</div>
+                        <div class="project-icon">
+                            <i class="ri-shield-keyhole-fill"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Digital VPN Network</h3>
+                        <p class="project-description">
+                            Enterprise-grade VPN infrastructure deployed across 50+ global locations with zero-log policy, 
+                            military-grade encryption, and advanced traffic obfuscation for complete digital privacy.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">WireGuard</span>
+                            <span class="tech-tag">AES-256</span>
+                            <span class="tech-tag">Docker</span>
+                            <span class="tech-tag">BGP</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="stat">
+                                <i class="ri-server-line"></i>
+                                <span>50+ Servers</span>
+                            </div>
+                            <div class="stat">
+                                <i class="ri-user-line"></i>
+                                <span>10K+ Users</span>
+                            </div>
+                            <div class="stat">
+                                <i class="ri-global-line"></i>
+                                <span>25 Countries</span>
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <i class="ri-information-line"></i> Case Study
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card card-hover" data-category="security">
+                    <div class="project-image">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <h4>EyeNet Monitor</h4>
+                                <p>Surveillance detection system</p>
+                                <button class="view-details" data-project="eyenet">Learn More</button>
+                            </div>
+                        </div>
+                        <div class="project-badge black100eyes">Black100eyes Project</div>
+                        <div class="project-icon">
+                            <i class="ri-eye-fill"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">EyeNet Surveillance Monitor</h3>
+                        <p class="project-description">
+                            Advanced network monitoring system that detects surveillance attempts, unauthorized tracking, 
+                            and data collection activities with real-time alerts and detailed security reporting.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">ML</span>
+                            <span class="tech-tag">Real-time</span>
+                            <span class="tech-tag">Detection</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <i class="ri-github-line"></i> Source Code
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="ri-book-line"></i> Documentation
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card card-hover" data-category="privacy">
+                    <div class="project-image">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <h4>Privacy Gateway</h4>
+                                <p>Multi-layer traffic protection</p>
+                                <button class="view-details" data-project="gateway">View Demo</button>
+                            </div>
+                        </div>
+                        <div class="project-badge">Open Source</div>
+                        <div class="project-icon">
+                            <i class="ri-router-fill"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Multi-Layer Privacy Gateway</h3>
+                        <p class="project-description">
+                            Network-level privacy solution that routes traffic through multiple encrypted layers 
+                            with traffic shape modification and protocol obfuscation for enhanced anonymity.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Go</span>
+                            <span class="tech-tag">iptables</span>
+                            <span class="tech-tag">SOCKS5</span>
+                            <span class="tech-tag">TLS 1.3</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <i class="ri-github-line"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="project-card card-hover" data-category="security">
+                    <div class="project-image">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <h4>Thailand Security Audit</h4>
+                                <p>Government infrastructure assessment</p>
+                                <button class="view-details" data-project="thailand">Read Report</button>
+                            </div>
+                        </div>
+                        <div class="project-badge critical">High Impact</div>
+                        <div class="project-icon">
+                            <i class="ri-government-fill"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Thailand Government Security Audit</h3>
+                        <p class="project-description">
+                            Comprehensive security assessment and penetration test of government infrastructure 
+                            that uncovered critical vulnerabilities and led to nationwide security improvements.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Pentest</span>
+                            <span class="tech-tag">Audit</span>
+                            <span class="tech-tag">Vulnerability</span>
+                            <span class="tech-tag">Compliance</span>
+                        </div>
+                        <div class="project-status">
+                            <span class="status completed">COMPLETED</span>
+                            <span class="status impact">NATIONAL IMPACT</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="section story" id="story">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle"><i class="ri-history-line"></i> Security Journey</span>
+                <h2 class="section-title">The Thailand Government Audit</h2>
+                <p class="section-description">
+                    How ethical hacking and responsible disclosure led to nationwide security improvements.
+                </p>
+            </div>
+            
+            <div class="story-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="ri-search-eye-line"></i>
+                    </div>
+                    <div class="timeline-content card-hover">
+                        <h3>Discovery Phase</h3>
+                        <div class="timeline-date">Early 2023</div>
+                        <p>During authorized security research, I discovered multiple unpatched vulnerabilities across Thailand government web infrastructure, including critical SQL injection and XSS vulnerabilities.</p>
+                        <div class="timeline-tags">
+                            <span class="tag vulnerability">SQL Injection</span>
+                            <span class="tag vulnerability">XSS</span>
+                            <span class="tag vulnerability">RCE</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="ri-bug-line"></i>
+                    </div>
+                    <div class="timeline-content card-hover">
+                        <h3>Penetration Testing</h3>
+                        <div class="timeline-date">March 2023</div>
+                        <p>Conducted controlled penetration testing to validate vulnerabilities and assess potential impact. Documented proof-of-concept exploits and data breach scenarios.</p>
+                        <div class="timeline-stats">
+                            <div class="stat">
+                                <span class="number">15+</span>
+                                <span class="label">Critical Vulnerabilities</span>
+                            </div>
+                            <div class="stat">
+                                <span class="number">3</span>
+                                <span class="label">Government Departments</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="ri-mail-send-line"></i>
+                    </div>
+                    <div class="timeline-content card-hover">
+                        <h3>Responsible Disclosure</h3>
+                        <div class="timeline-date">April 2023</div>
+                        <p>Reported findings through official channels with detailed technical reports, remediation recommendations, and offered assistance in fixing the vulnerabilities.</p>
+                        <div class="timeline-quote">
+                            <i class="ri-double-quotes-l"></i>
+                            <p>"The vulnerabilities were severe enough that citizen databases and sensitive government data were at immediate risk of exposure."</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="ri-tools-line"></i>
+                    </div>
+                    <div class="timeline-content card-hover">
+                        <h3>Collaborative Remediation</h3>
+                        <div class="timeline-date">May - July 2023</div>
+                        <p>Worked directly with government IT security teams to patch vulnerabilities, implement security measures, and establish continuous monitoring systems.</p>
+                        <div class="timeline-results">
+                            <div class="result success">
+                                <i class="ri-check-line"></i>
+                                <span>All critical vulnerabilities patched</span>
+                            </div>
+                            <div class="result success">
+                                <i class="ri-check-line"></i>
+                                <span>New security protocols established</span>
+                            </div>
+                            <div class="result success">
+                                <i class="ri-check-line"></i>
+                                <span>Ongoing security monitoring implemented</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="ri-award-line"></i>
+                    </div>
+                    <div class="timeline-content card-hover">
+                        <h3>Recognition & Impact</h3>
+                        <div class="timeline-date">August 2023</div>
+                        <p>Acknowledged by Cyber Security Thailand for responsible disclosure. The incident led to improved national security policies and ongoing collaboration.</p>
+                        <div class="recognition">
+                            <div class="recognition-item">
+                                <i class="ri-medal-line"></i>
+                                <span>Official recognition from Cyber Security Thailand</span>
+                            </div>
+                            <div class="recognition-item">
+                                <i class="ri-shield-star-line"></i>
+                                <span>Invited as security consultant for critical infrastructure</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="story-moral card-hover">
+                <div class="moral-header">
+                    <i class="ri-lightbulb-line"></i>
+                    <h3>Key Takeaways</h3>
+                </div>
+                <div class="moral-content">
+                    <p>This experience reinforced important principles in cybersecurity:</p>
+                    <ul class="moral-list">
+                        <li><strong>No system is inherently secure</strong> - Constant vigilance and regular audits are essential</li>
+                        <li><strong>Ethical hackers are allies</strong> - White hat hackers help strengthen security, not undermine it</li>
+                        <li><strong>Responsible disclosure works</strong> - Working with organizations leads to better outcomes than public exposure</li>
+                        <li><strong>Security is a process</strong> - It requires continuous improvement and adaptation</li>
+                    </ul>
+                    <div class="moral-quote">
+                        <p>"True security expertise isn't just about finding vulnerabilities—it's about helping organizations fix them and build stronger defenses for everyone."</p>
+                        <span class="quote-author">- Black100eyes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle"><i class="ri-mail-line"></i> Get In Touch</span>
+                <h2 class="section-title">Contact Black100eyes</h2>
+                <p class="section-description">
+                    For security consultations, collaboration opportunities, or privacy solutions discussion.
+                </p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-card card-hover">
+                        <div class="info-icon">
+                            <i class="ri-mail-line"></i>
+                        </div>
+                        <h3>Primary Contact</h3>
+                        <p>For general inquiries and collaboration</p>
+                        <a href="mailto:black100eyes@protonmail.com" class="info-link">
+                            <i class="ri-mail-fill"></i> black100eyes@protonmail.com
+                        </a>
+                        <div class="response-time">
+                            <i class="ri-time-line"></i>
+                            <span>Response within 24 hours</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card card-hover">
+                        <div class="info-icon">
+                            <i class="ri-shield-keyhole-line"></i>
+                        </div>
+                        <h3>Secure Communication</h3>
+                        <p>For sensitive or encrypted communications</p>
+                        <div class="secure-options">
+                            <div class="secure-option">
+                                <i class="ri-key-line"></i>
+                                <span>PGP Encryption Available</span>
+                            </div>
+                            <div class="secure-option">
+                                <i class="ri-shield-check-line"></i>
+                                <span>Signal/Session Messaging</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card card-hover">
+                        <div class="info-icon">
+                            <i class="ri-bug-line"></i>
+                        </div>
+                        <h3>Security Reports</h3>
+                        <p>For vulnerability disclosures and security issues</p>
+                        <a href="mailto:security@black100eyes.dev" class="info-link">
+                            <i class="ri-shield-alert-line"></i> security@black100eyes.dev
+                        </a>
+                        <div class="info-note">
+                            <i class="ri-information-line"></i>
+                            <span>Responsible disclosure policy applies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card card-hover">
+                        <div class="info-icon">
+                            <i class="ri-group-line"></i>
+                        </div>
+                        <h3>Connect & Follow</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-link" data-tooltip="GitHub">
+                                <i class="ri-github-line"></i>
+                            </a>
+                            <a href="#" class="social-link" data-tooltip="LinkedIn">
+                                <i class="ri-linkedin-line"></i>
+                            </a>
+                            <a href="#" class="social-link" data-tooltip="Twitter/X">
+                                <i class="ri-twitter-x-line"></i>
+                            </a>
+                            <a href="#" class="social-link" data-tooltip="Keybase">
+                                <i class="ri-key-2-line"></i>
+                            </a>
+                        </div>
+                        <div class="availability">
+                            <div class="status-indicator">
+                                <span class="status-dot available"></span>
+                                <span>Available for select projects</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container">
+                    <div class="form-header">
+                        <h3><i class="ri-send-plane-line"></i> Send Message</h3>
+                        <div class="security-status">
+                            <span class="status-dot secure"></span>
+                            <span>Connection Secured</span>
+                        </div>
+                    </div>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">
+                                <i class="ri-user-line"></i> Your Name
+                            </label>
+                            <input type="text" id="name" name="name" required 
+                                   placeholder="Enter your name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="ri-mail-line"></i> Email Address
+                            </label>
+                            <input type="email" id="email" name="email" required 
+                                   placeholder="your.email@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">
+                                <i class="ri-folder-line"></i> Inquiry Type
+                            </label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select inquiry type</option>
+                                <option value="consultation">Security Consultation</option>
+                                <option value="vpn">Digital VPN Network</option>
+                                <option value="collaboration">Project Collaboration</option>
+                                <option value="speaking">Speaking Engagement</option>
+                                <option value="other">Other Inquiry</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="priority">
+                                <i class="ri-alarm-line"></i> Priority Level
+                            </label>
+                            <div class="priority-options">
+                                <label class="priority-option">
+                                    <input type="radio" name="priority" value="normal" checked>
+                                    <span class="option-label">
+                                        <i class="ri-time-line"></i> Normal (24-48h response)
+                                    </span>
+                                </label>
+                                <label class="priority-option">
+                                    <input type="radio" name="priority" value="urgent">
+                                    <span class="option-label">
+                                        <i class="ri-alarm-warning-line"></i> Urgent (Security related)
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">
+                                <i class="ri-message-line"></i> Your Message
+                            </label>
+                            <textarea id="message" name="message" rows="6" required 
+                                      placeholder="Please provide details about your inquiry..."></textarea>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <div class="form-security">
+                                <i class="ri-shield-check-line"></i>
+                                <span>Your message will be kept confidential</span>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-hacker">
+                                <i class="ri-send-plane-line"></i> Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="contact-availability card-hover">
+                <div class="availability-header">
+                    <i class="ri-calendar-line"></i>
+                    <h4>Availability & Response Time</h4>
+                </div>
+                <div class="availability-content">
+                    <div class="availability-item">
+                        <div class="day">Monday - Friday</div>
+                        <div class="time">9:00 AM - 6:00 PM (UTC+7)</div>
+                        <div class="response">Response within 24 hours</div>
+                    </div>
+                    <div class="availability-item">
+                        <div class="day">Weekends</div>
+                        <div class="time">Limited availability</div>
+                        <div class="response">Response within 48 hours</div>
+                    </div>
+                    <div class="availability-note">
+                        <i class="ri-information-line"></i>
+                        <span>Urgent security matters are prioritized regardless of time</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">🔒</div>
+                        <span class="logo-text">Black100eyes</span>
+                        <span class="logo-alias">Security Architect</span>
+                    </div>
+                    <p class="footer-tagline">Security Architect & Ethical Hacker</p>
+                    <p class="footer-mission">Building secure systems. Protecting digital freedom.</p>
+                    <div class="contact-footer">
+                        <a href="mailto:black100eyes@protonmail.com" class="footer-email">
+                            <i class="ri-mail-line"></i> black100eyes@protonmail.com
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="#home"><i class="ri-home-line"></i> Home</a></li>
+                            <li><a href="#about"><i class="ri-user-line"></i> About</a></li>
+                            <li><a href="#skills"><i class="ri-tools-line"></i> Skills</a></li>
+                            <li><a href="#projects"><i class="ri-code-s-slash-line"></i> Projects</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#story"><i class="ri-history-line"></i> Thailand Audit</a></li>
+                            <li><a href="#projects"><i class="ri-shield-keyhole-line"></i> Digital VPN</a></li>
+                            <li><a href="#contact"><i class="ri-bug-line"></i> Security Reports</a></li>
+                            <li><a href="#contact"><i class="ri-mail-line"></i> Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#"><i class="ri-shield-line"></i> Security Policy</a></li>
+                            <li><a href="#"><i class="ri-file-text-line"></i> Privacy Policy</a></li>
+                            <li><a href="#"><i class="ri-scale-line"></i> Terms</a></li>
+                            <li><a href="#"><i class="ri-alarm-warning-line"></i> Disclosure Policy</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4>Connect</h4>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="GitHub">
+                                <i class="ri-github-line"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="LinkedIn">
+                                <i class="ri-linkedin-line"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Twitter/X">
+                                <i class="ri-twitter-x-line"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Keybase">
+                                <i class="ri-key-2-line"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2023 Black100eyes. All rights reserved. Privacy by design.</p>
+                    <p class="disclaimer">This website is for professional portfolio purposes only.</p>
+                </div>
+                
+                <div class="security-badges">
+                    <div class="badge">
+                        <i class="ri-shield-check-line"></i>
+                        <span>Secure Connection</span>
+                    </div>
+                    <div class="badge">
+                        <i class="ri-eye-off-line"></i>
+                        <span>No Tracking</span>
+                    </div>
+                    <div class="badge">
+                        <i class="ri-server-line"></i>
+                        <span>Self-Hosted</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+
+    <!-- Modal for Project Details -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="ri-close-line"></i>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const terminalLoader = document.getElementById('terminalLoader');
+        const themeToggle = document.getElementById('themeToggle');
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const backToTop = document.getElementById('backToTop');
+        const typewriterElement = document.getElementById('typewriter');
+        const contactForm = document.getElementById('contactForm');
+        const projectFilters = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        const viewDetailButtons = document.querySelectorAll('.view-details');
+        const projectModal = document.getElementById('projectModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalBody = document.getElementById('modalBody');
+        const personaButtons = document.querySelectorAll('.persona-btn');
+        const personaContents = document.querySelectorAll('.persona-content');
+
+        // Typewriter Text
+        const typewriterTexts = [
+            "Security Architect",
+            "Ethical Hacker",
+            "Privacy Engineer",
+            "VPN Infrastructure Expert",
+            "Black100eyes"
+        ];
+
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+
+        // Project Data
+        const projects = {
+            vpn: {
+                title: "Digital VPN Network",
+                category: "VPN Infrastructure",
+                status: "Active",
+                description: "Enterprise-grade VPN infrastructure deployed across 50+ global locations with zero-log policy, military-grade encryption, and advanced traffic obfuscation for complete digital privacy.",
+                technologies: ["WireGuard", "AES-256", "Docker", "Kubernetes", "BGP Routing", "OpenVPN"],
+                features: [
+                    "Zero-log policy enforced at kernel level",
+                    "Global server network with intelligent routing",
+                    "Military-grade encryption (AES-256-GCM)",
+                    "Traffic obfuscation and protocol camouflage",
+                    "DDoS protection and mitigation",
+                    "24/7 monitoring and incident response"
+                ],
+                stats: {
+                    servers: "50+",
+                    users: "10,000+",
+                    uptime: "99.99%",
+                    locations: "25 countries"
+                },
+                links: {
+                    caseStudy: "#",
+                    documentation: "#"
+                }
+            },
+            eyenet: {
+                title: "EyeNet Surveillance Monitor",
+                category: "Security Tool",
+                status: "Active",
+                description: "Advanced network monitoring system that detects surveillance attempts, unauthorized tracking, and data collection activities with real-time alerts and detailed security reporting.",
+                technologies: ["Python", "Machine Learning", "Real-time Analysis", "Scapy", "WebSocket"],
+                features: [
+                    "Real-time network traffic analysis",
+                    "Machine learning-based threat detection",
+                    "Surveillance pattern recognition",
+                    "Automated alert system",
+                    "Detailed security reports",
+                    "API for integration with other security tools"
+                ],
+                links: {
+                    github: "#",
+                    documentation: "#"
+                }
+            },
+            gateway: {
+                title: "Multi-Layer Privacy Gateway",
+                category: "Privacy Solution",
+                status: "Active",
+                description: "Network-level privacy solution that routes traffic through multiple encrypted layers with traffic shape modification and protocol obfuscation for enhanced anonymity.",
+                technologies: ["Go", "iptables", "SOCKS5", "TLS 1.3", "WireGuard"],
+                features: [
+                    "Multi-layer encryption with different protocols",
+                    "Traffic shape modification to prevent fingerprinting",
+                    "Protocol obfuscation to bypass deep packet inspection",
+                    "Automatic failover between different routing methods",
+                    "Low-latency performance optimization"
+                ],
+                links: {
+                    github: "#"
+                }
+            },
+            thailand: {
+                title: "Thailand Government Security Audit",
+                category: "Security Assessment",
+                status: "Completed",
+                description: "Comprehensive security assessment and penetration test of government infrastructure that uncovered critical vulnerabilities and led to nationwide security improvements.",
+                findings: [
+                    "15+ critical vulnerabilities identified across 3 departments",
+                    "SQL injection vulnerabilities in citizen database portal",
+                    "Cross-site scripting (XSS) in public-facing web applications",
+                    "Remote code execution (RCE) vulnerabilities in legacy systems",
+                    "Insecure direct object references exposing sensitive data",
+                    "Lack of proper input validation and sanitization"
+                ],
+                impact: "Led to immediate patching of all critical vulnerabilities, establishment of new security protocols, and implementation of continuous monitoring systems across government infrastructure.",
+                recognition: "Officially recognized by Cyber Security Thailand for responsible disclosure and collaboration. Invited as security consultant for critical national infrastructure projects."
+            }
+        };
+
+        // Initialize Terminal Loader
+        function initTerminalLoader() {
+            const terminalLines = document.querySelectorAll('.terminal-line');
+            terminalLines.forEach((line, index) => {
+                line.style.animationDelay = `${index * 0.5}s`;
+            });
+
+            setTimeout(() => {
+                terminalLoader.style.opacity = '0';
+                terminalLoader.style.visibility = 'hidden';
+                setTimeout(() => {
+                    terminalLoader.style.display = 'none';
+                }, 500);
+            }, 3500);
+        }
+
+        // Initialize Theme
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            const icon = themeToggle.querySelector('i');
+            icon.className = savedTheme === 'dark' ? 'ri-moon-line' : 'ri-sun-line';
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const icon = themeToggle.querySelector('i');
+            icon.className = newTheme === 'dark' ? 'ri-moon-line' : 'ri-sun-line';
+        }
+
+        // Initialize Mobile Menu
+        function initMobileMenu() {
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                }
+            });
+        }
+
+        // Persona Toggle
+        function initPersonaToggle() {
+            personaButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const persona = button.getAttribute('data-persona');
+                    
+                    // Update active button
+                    personaButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Show corresponding content
+                    personaContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === `${persona}-content`) {
+                            setTimeout(() => {
+                                content.classList.add('active');
+                            }, 10);
+                        }
+                    });
+                });
+            });
+        }
+
+        // Typewriter Effect
+        function typeWriter() {
+            const currentText = typewriterTexts[textIndex];
+            
+            if (!isDeleting && charIndex < currentText.length) {
+                typewriterElement.textContent += currentText.charAt(charIndex);
+                charIndex++;
+                typingSpeed = 100;
+            } else if (isDeleting && charIndex > 0) {
+                typewriterElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = 50;
+            }
+            
+            if (!isDeleting && charIndex === currentText.length) {
+                isDeleting = true;
+                typingSpeed = 1500;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % typewriterTexts.length;
+                typingSpeed = 500;
+            }
+            
+            setTimeout(typeWriter, typingSpeed);
+        }
+
+        // Animate Numbers
+        function animateNumbers() {
+            const counters = document.querySelectorAll('.stat-number');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current);
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                // Start animation when element is in viewport
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCounter();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                observer.observe(counter);
+            });
+        }
+
+        // Initialize Smooth Scroll
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Update active nav link
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Close mobile menu if open
+                        if (navMenu.classList.contains('active')) {
+                            menuToggle.classList.remove('active');
+                            navMenu.classList.remove('active');
+                        }
+                        
+                        // Scroll to target
+                        const offsetTop = targetElement.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Active Nav Link on Scroll
+        function initScrollSpy() {
+            const sections = document.querySelectorAll('section[id]');
+            
+            function onScroll() {
+                let scrollPos = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+                    
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+                
+                // Show/hide back to top button
+                if (window.scrollY > 500) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            }
+            
+            window.addEventListener('scroll', onScroll);
+            onScroll(); // Initialize
+        }
+
+        // Back to Top
+        function initBackToTop() {
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Project Filtering
+        function initProjectFilters() {
+            projectFilters.forEach(filter => {
+                filter.addEventListener('click', () => {
+                    // Update active filter
+                    projectFilters.forEach(f => f.classList.remove('active'));
+                    filter.classList.add('active');
+                    
+                    const filterValue = filter.getAttribute('data-filter');
+                    
+                    // Filter projects
+                    projectCards.forEach(card => {
+                        const categories = card.getAttribute('data-category').split(' ');
+                        
+                        if (filterValue === 'all' || categories.includes(filterValue)) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 100);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        }
+
+        // Project Modal
+        function initProjectModal() {
+            viewDetailButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const projectId = button.getAttribute('data-project');
+                    const project = projects[projectId];
+                    
+                    if (project) {
+                        let modalContent = `
+                            <div class="modal-project">
+                                <div class="modal-header">
+                                    <h3>${project.title}</h3>
+                                    <span class="modal-category">${project.category}</span>
+                                </div>
+                                <div class="modal-status">
+                                    <span class="status ${project.status.toLowerCase()}">${project.status}</span>
+                                </div>
+                                <div class="modal-description">
+                                    <p>${project.description}</p>
+                                </div>
+                        `;
+                        
+                        if (project.technologies) {
+                            modalContent += `
+                                <div class="modal-tech">
+                                    <h4><i class="ri-tools-line"></i> Technologies Used</h4>
+                                    <div class="tech-tags">
+                                        ${project.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }
+                        
+                        if (project.features) {
+                            modalContent += `
+                                <div class="modal-features">
+                                    <h4><i class="ri-list-check"></i> Key Features</h4>
+                                    <ul>
+                                        ${project.features.map(feature => `<li>${feature}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            `;
+                        }
+                        
+                        if (project.stats) {
+                            modalContent += `
+                                <div class="modal-stats">
+                                    <h4><i class="ri-bar-chart-line"></i> Project Statistics</h4>
+                                    <div class="stats-grid">
+                                        ${Object.entries(project.stats).map(([key, value]) => `
+                                            <div class="stat-item">
+                                                <span class="stat-value">${value}</span>
+                                                <span class="stat-label">${key.replace(/_/g, ' ')}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }
+                        
+                        if (project.findings) {
+                            modalContent += `
+                                <div class="modal-findings">
+                                    <h4><i class="ri-bug-line"></i> Key Findings</h4>
+                                    <ul>
+                                        ${project.findings.map(finding => `<li>${finding}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            `;
+                        }
+                        
+                        if (project.impact) {
+                            modalContent += `
+                                <div class="modal-impact">
+                                    <h4><i class="ri-target-line"></i> Impact & Outcome</h4>
+                                    <p>${project.impact}</p>
+                                </div>
+                            `;
+                        }
+                        
+                        if (project.recognition) {
+                            modalContent += `
+                                <div class="modal-recognition">
+                                    <h4><i class="ri-award-line"></i> Recognition</h4>
+                                    <p>${project.recognition}</p>
+                                </div>
+                            `;
+                        }
+                        
+                        if (project.links) {
+                            modalContent += `
+                                <div class="modal-links">
+                                    <h4><i class="ri-external-link-line"></i> Links & Resources</h4>
+                                    <div class="link-buttons">
+                                        ${Object.entries(project.links).map(([key, value]) => `
+                                            <a href="${value}" class="btn btn-small" target="_blank">
+                                                <i class="ri-${key === 'github' ? 'github-line' : 'book-line'}"></i> ${key === 'github' ? 'Source Code' : key === 'caseStudy' ? 'Case Study' : key === 'documentation' ? 'Documentation' : key}
+                                            </a>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }
+                        
+                        modalContent += '</div>';
+                        modalBody.innerHTML = modalContent;
+                        projectModal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            
+            // Close modal
+            modalClose.addEventListener('click', () => {
+                projectModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close modal when clicking outside
+            projectModal.addEventListener('click', (e) => {
+                if (e.target === projectModal) {
+                    projectModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Close modal with Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && projectModal.classList.contains('active')) {
+                    projectModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Contact Form
+        function initContactForm() {
+            if (!contactForm) return;
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                
+                // Show loading state
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<i class="ri-loader-4-line animate-spin"></i> Sending...';
+                submitBtn.disabled = true;
+                
+                // Simulate sending process
+                setTimeout(() => {
+                    // Show success message
+                    submitBtn.innerHTML = '<i class="ri-check-line"></i> Message Sent!';
+                    submitBtn.style.background = 'var(--success)';
+                    
+                    // Reset form
+                    this.reset();
+                    
+                    // Show notification
+                    showNotification('Message sent successfully! I will respond within 24 hours.', 'success');
+                    
+                    // Reset button after 3 seconds
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.style.background = '';
+                        submitBtn.disabled = false;
+                    }, 3000);
+                }, 2000);
+            });
+        }
+
+        // Show Notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            const icon = type === 'success' ? 'ri-checkbox-circle-line' : 'ri-error-warning-line';
+            const color = type === 'success' ? 'var(--success)' : 'var(--danger)';
+            
+            notification.innerHTML = `
+                <i class="${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Add styles
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--bg-card);
+                color: var(--text-primary);
+                padding: 1rem 1.5rem;
+                border-radius: var(--radius-md);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                box-shadow: var(--shadow-lg);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+                font-weight: 500;
+                border-left: 4px solid ${color};
+                max-width: 400px;
+            `;
+            
+            notification.querySelector('i').style.color = color;
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+
+        // Animate Skill Bars
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const progressBar = entry.target;
+                        const width = progressBar.getAttribute('data-width') + '%';
+                        progressBar.style.width = width;
+                        observer.unobserve(progressBar);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            skillBars.forEach(bar => observer.observe(bar));
+        }
+
+        // Initialize Tooltips
+        function initTooltips() {
+            const tooltipElements = document.querySelectorAll('[data-tooltip]');
+            
+            tooltipElements.forEach(element => {
+                element.addEventListener('mouseenter', () => {
+                    const tooltip = document.createElement('div');
+                    tooltip.className = 'custom-tooltip';
+                    tooltip.textContent = element.getAttribute('data-tooltip');
+                    document.body.appendChild(tooltip);
+                    
+                    const rect = element.getBoundingClientRect();
+                    tooltip.style.cssText = `
+                        position: fixed;
+                        top: ${rect.top - 40}px;
+                        left: ${rect.left + rect.width / 2}px;
+                        transform: translateX(-50%);
+                        background: var(--bg-tertiary);
+                        color: var(--text-primary);
+                        padding: 6px 12px;
+                        border-radius: var(--radius-sm);
+                        font-size: 0.8rem;
+                        white-space: nowrap;
+                        z-index: 10000;
+                        pointer-events: none;
+                        opacity: 0;
+                        animation: fadeIn 0.2s ease forwards;
+                    `;
+                    
+                    element._tooltip = tooltip;
+                });
+                
+                element.addEventListener('mouseleave', () => {
+                    if (element._tooltip) {
+                        element._tooltip.remove();
+                        delete element._tooltip;
+                    }
+                });
+            });
+        }
+
+        // Initialize Everything
+        document.addEventListener('DOMContentLoaded', () => {
+            initTerminalLoader();
+            initTheme();
+            initMobileMenu();
+            initPersonaToggle();
+            initSmoothScroll();
+            initScrollSpy();
+            initBackToTop();
+            initProjectFilters();
+            initProjectModal();
+            initContactForm();
+            initTooltips();
+            
+            // Start typewriter effect
+            setTimeout(typeWriter, 1000);
+            
+            // Animate numbers
+            setTimeout(animateNumbers, 1500);
+            
+            // Animate skill bars
+            setTimeout(animateSkillBars, 2000);
+            
+            // Event listeners
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Add animation styles
+            const animationStyles = document.createElement('style');
+            animationStyles.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+                
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+                    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+                }
+                
+                .animate-spin {
+                    animation: spin 1s linear infinite;
+                }
+                
+                @keyframes spin {
+                    from { transform: rotate(0deg); }
+                    to { transform: rotate(360deg); }
+                }
+                
+                /* Modal styles */
+                .modal-project {
+                    color: var(--text-primary);
+                }
+                
+                .modal-project .modal-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    margin-bottom: 1.5rem;
+                    flex-wrap: wrap;
+                    gap: 1rem;
+                }
+                
+                .modal-project .modal-header h3 {
+                    margin: 0;
+                    flex: 1;
+                    min-width: 300px;
+                }
+                
+                .modal-category {
+                    background: var(--primary);
+                    color: white;
+                    padding: 6px 16px;
+                    border-radius: var(--radius-full);
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    white-space: nowrap;
+                }
+                
+                .modal-status {
+                    margin-bottom: 2rem;
+                }
+                
+                .modal-status .status {
+                    padding: 8px 20px;
+                    border-radius: var(--radius-full);
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    display: inline-block;
+                }
+                
+                .modal-status .status.active {
+                    background: var(--success);
+                    color: white;
+                }
+                
+                .modal-status .status.completed {
+                    background: var(--primary);
+                    color: white;
+                }
+                
+                .modal-description {
+                    margin-bottom: 2rem;
+                    line-height: 1.8;
+                    font-size: 1.1rem;
+                }
+                
+                .modal-tech,
+                .modal-features,
+                .modal-stats,
+                .modal-findings,
+                .modal-impact,
+                .modal-recognition,
+                .modal-links {
+                    margin-bottom: 2.5rem;
+                }
+                
+                .modal-tech h4,
+                .modal-features h4,
+                .modal-stats h4,
+                .modal-findings h4,
+                .modal-impact h4,
+                .modal-recognition h4,
+                .modal-links h4 {
+                    margin-bottom: 1rem;
+                    color: var(--primary);
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+                
+                .tech-tags {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 0.5rem;
+                }
+                
+                .modal-features ul,
+                .modal-findings ul {
+                    list-style: none;
+                    padding-left: 0;
+                }
+                
+                .modal-features li,
+                .modal-findings li {
+                    margin-bottom: 0.75rem;
+                    padding-left: 1.5rem;
+                    position: relative;
+                    line-height: 1.6;
+                }
+                
+                .modal-features li::before,
+                .modal-findings li::before {
+                    content: '→';
+                    position: absolute;
+                    left: 0;
+                    color: var(--primary);
+                    font-weight: bold;
+                }
+                
+                .stats-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                    gap: 1.5rem;
+                }
+                
+                .stat-item {
+                    background: var(--bg-tertiary);
+                    padding: 1.5rem 1rem;
+                    border-radius: var(--radius-md);
+                    text-align: center;
+                    transition: transform var(--transition);
+                }
+                
+                .stat-item:hover {
+                    transform: translateY(-5px);
+                }
+                
+                .stat-value {
+                    display: block;
+                    font-size: 1.8rem;
+                    font-weight: 700;
+                    color: var(--primary);
+                    font-family: var(--font-mono);
+                    margin-bottom: 0.5rem;
+                }
+                
+                .stat-label {
+                    display: block;
+                    font-size: 0.9rem;
+                    color: var(--text-tertiary);
+                    text-transform: capitalize;
+                }
+                
+                .modal-impact p,
+                .modal-recognition p {
+                    line-height: 1.8;
+                    font-size: 1.1rem;
+                    background: var(--bg-tertiary);
+                    padding: 1.5rem;
+                    border-radius: var(--radius-md);
+                    border-left: 3px solid var(--primary);
+                }
+                
+                .link-buttons {
+                    display: flex;
+                    gap: 1rem;
+                    flex-wrap: wrap;
+                }
+                
+                .modal-links .btn {
+                    margin-top: 0.5rem;
+                }
+            `;
+            document.head.appendChild(animationStyles);
+        });
+    </script>
+</body>
+</html>
